@@ -371,15 +371,15 @@ object AdvancedNfcReader {
                 val humanReadable = try {
                     when (record.tnf) {
                         android.nfc.NdefRecord.TNF_WELL_KNOWN -> {
-                            val recordType = String(record.type)
+                            val recordType = record.type
                             when {
-                                recordType == android.nfc.NdefRecord.RTD_TEXT -> {
+                                recordType.contentEquals(android.nfc.NdefRecord.RTD_TEXT) -> {
                                     if (payload.isNotEmpty()) {
                                         val textBytes = payload.drop(1).toByteArray()
                                         String(textBytes, Charsets.UTF_8)
                                     } else null
                                 }
-                                recordType == android.nfc.NdefRecord.RTD_URI -> {
+                                recordType.contentEquals(android.nfc.NdefRecord.RTD_URI) -> {
                                     if (payload.isNotEmpty()) {
                                         val uriPrefix = payload[0].toInt()
                                         val uriBytes = payload.drop(1).toByteArray()
