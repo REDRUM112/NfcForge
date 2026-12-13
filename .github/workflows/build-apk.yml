@@ -19,9 +19,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle --no-daemon assembleDebug
+      - run: gradle --no-daemon :app:assembleDebug
+      - name: Locate and stage APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          find "$GITHUB_WORKSPACE" -type f -name '*.apk' -print
+          apk=$(find "$GITHUB_WORKSPACE/app/build/outputs" -type f -name '*.apk' ! -name '*androidTest*' | head -n 1)
+          test -n "$apk"
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp "$apk" "$GITHUB_WORKSPACE/dist/NfcForge-debug.apk"
+          ls -l "$GITHUB_WORKSPACE/dist/NfcForge-debug.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: NfcForge-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: dist/NfcForge-debug.apk
           if-no-files-found: error
