@@ -21,6 +21,7 @@ import com.aiu.nfcforge.ui.screens.HomeScreen
 import com.aiu.nfcforge.ui.screens.HistoryDetailScreen
 import com.aiu.nfcforge.ui.screens.HistoryScreen
 import com.aiu.nfcforge.ui.screens.ReadResultScreen
+import com.aiu.nfcforge.ui.screens.ReplayScreen
 import com.aiu.nfcforge.ui.screens.SavedCardsScreen
 import com.aiu.nfcforge.ui.screens.WriteScreen
 import com.aiu.nfcforge.ui.theme.NfcForgeTheme
