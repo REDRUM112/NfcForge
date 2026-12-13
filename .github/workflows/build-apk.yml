@@ -24,12 +24,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          find "$GITHUB_WORKSPACE" -type f -name '*.apk' -print
-          apk=$(find "$GITHUB_WORKSPACE/app/build/outputs" -type f -name '*.apk' ! -name '*androidTest*' | head -n 1)
-          test -n "$apk"
+          output="$HOME/.nfcforge-build/app/outputs/apk/debug"
+          ls -la "$output"
+          apk="$output/app-debug.apk"
+          test -s "$apk"
           mkdir -p "$GITHUB_WORKSPACE/dist"
           cp "$apk" "$GITHUB_WORKSPACE/dist/NfcForge-debug.apk"
           ls -l "$GITHUB_WORKSPACE/dist/NfcForge-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$GITHUB_WORKSPACE/dist/NfcForge-debug.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: NfcForge-debug
